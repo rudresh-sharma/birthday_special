@@ -141,7 +141,7 @@ export function playFanfare() {
 // Gentle music-box Happy Birthday melody player
 let birthdayMelodyInterval: NodeJS.Timeout | null = null;
 let isMelodyPlaying = false;
-
+let shouldLoopMelody = false;
 export function isSongPlaying(): boolean {
   return isMelodyPlaying;
 }
@@ -152,6 +152,8 @@ export function stopBirthdayMelody() {
     birthdayMelodyInterval = null;
   }
   isMelodyPlaying = false;
+  shouldLoopMelody = false;   // ADD THIS LINE
+
 }
 
 export function playBirthdayMelody(onEnd?: () => void) {
@@ -161,6 +163,7 @@ export function playBirthdayMelody(onEnd?: () => void) {
 
   stopBirthdayMelody();
   isMelodyPlaying = true;
+  shouldLoopMelody = true;   // ADD THIS LINE
 
   // Happy Birthday notes: [freq (Hz), duration (sec), gap (sec)]
   // C4, C4, D4, C4, F4, E4
@@ -199,13 +202,26 @@ export function playBirthdayMelody(onEnd?: () => void) {
   ];
 
   let noteIndex = 0;
-  const playNextNote = () => {
-    if (!isMelodyPlaying || isMuted || noteIndex >= melody.length) {
+ const playNextNote = () => {
+    // ↓↓↓ ONLY THIS PART CHANGES ↓↓↓
+    if (!isMelodyPlaying || isMuted) {
       stopBirthdayMelody();
       if (onEnd) onEnd();
       return;
     }
 
+    if (noteIndex >= melody.length) {
+      if (shouldLoopMelody) {
+        noteIndex = 0;
+      } else {
+        stopBirthdayMelody();
+        if (onEnd) onEnd();
+        return;
+      }
+    }
+    // ↑↑↑ ONLY THIS PART CHANGES ↑↑↑
+
+    // ↓↓↓ EVERYTHING BELOW STAYS EXACTLY THE SAME, DON'T TOUCH ↓↓↓
     const { note, dur } = melody[noteIndex];
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();

@@ -251,7 +251,10 @@ export default function FinalCelebration({ onRestart }: FinalCelebrationProps) {
 
           {/* Candle / Cake interactive prompt */}
           <button
-            onClick={handleBlowCandle}
+            onClick={() => {
+    handleBlowCandle();
+    handleToggleMusic();
+  }}
             className="mt-3 text-xs font-bold text-pink-700 hover:text-pink-900 flex items-center gap-1 bg-pink-100/80 hover:bg-pink-100 px-3.5 py-1.5 rounded-full border border-pink-200 cursor-pointer transition-colors"
           >
             <Flame className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
