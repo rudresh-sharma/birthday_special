@@ -1,0 +1,6 @@
+{
+  "name": "Happy Birthday ShriLaxmi",
+  "description": "A cheerful, fun, and beautiful interactive birthday celebration website for ShriLaxmi featuring animations, a cake-catching game, and warm wishes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
