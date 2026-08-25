@@ -192,10 +192,15 @@ export default function BirthdayGame({ onClaimPrize }: BirthdayGameProps) {
         )}
 
         {/* Game Play Canvas / Box */}
-        <div
+              {/* Game Play Canvas / Box */}
+        <motion.div
+          layout
+          transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
           id="game-canvas-area"
           ref={gameAreaRef}
-          className="relative w-full h-72 sm:h-80 bg-gradient-to-b from-purple-900/5 via-pink-500/5 to-amber-500/5 rounded-3xl border-2 border-dashed border-pink-300/80 overflow-hidden select-none touch-none cursor-crosshair flex items-center justify-center"
+          className={`relative w-full min-h-72 sm:min-h-80 bg-gradient-to-b from-purple-900/5 via-pink-500/5 to-amber-500/5 rounded-3xl border-2 border-dashed border-pink-300/80 select-none touch-none cursor-crosshair flex items-center justify-center py-6 ${
+            gameState === 'playing' ? 'overflow-hidden' : 'overflow-visible'
+          }`}
         >
           {/* Background grid dots */}
           <div className="absolute inset-0 bg-[radial-gradient(#ec4899_1px,transparent_1px)] [background-size:16px_16px] opacity-25" />
@@ -307,7 +312,7 @@ export default function BirthdayGame({ onClaimPrize }: BirthdayGameProps) {
               </div>
             </motion.div>
           )}
-        </div>
+          </motion.div>
 
         {/* Footer tip */}
         <div className="mt-4 text-xs text-purple-700/80 font-medium flex items-center gap-1">
